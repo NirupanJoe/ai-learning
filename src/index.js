@@ -1,19 +1,15 @@
-import { StateSchema, MessagesValue, StateGraph, START, END } from "@langchain/langgraph";
+import "dotenv/config";
+import { initChatModel } from "langchain";
+import config from "./config/index.js";
 
-const State = new StateSchema({
-  messages: MessagesValue,
+console.log("Model:", config.llmModel);
+console.log("ModelProvider:", config.llmModelProvider);
+
+const llm = await initChatModel(config.llmModel, {
+    modelProvider: config.llmModelProvider,
+    apiKey: config.llmApiKey,
 });
 
-const mockLlm = (state) => {
-  return { messages: [{ role: "ai", content: "hello world" }] };
-};
+const response = await llm.invoke("Why do parrots talk?");
 
-const graph = new StateGraph(State)
-  .addNode("mock_llm", mockLlm)
-  .addEdge(START, "mock_llm")
-  .addEdge("mock_llm", END)
-  .compile();
-
-const result = await graph.invoke({ messages: [{ role: "user", content: "hi!" }] });
-
-console.log(result);
+console.log(response.content);

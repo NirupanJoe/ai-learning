@@ -18,5 +18,9 @@ const chunks = await splitter.splitDocuments(documents);
 
 export const vectorStore = await MemoryVectorStore.fromDocuments(chunks, embeddings);
 
+export const retriever = vectorStore.asRetriever();
+
+export const retrieveContext = (message) => retriever.invoke(message);
+
 console.log("Documents successfully indexed!");
 console.log("Total chunks:", chunks.length);

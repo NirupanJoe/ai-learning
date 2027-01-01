@@ -1,4 +1,4 @@
-import { vectorStore } from "./vectoreStore.js";
+import { vectorStore } from "./vectorStore.js";
 import model from "../model.js";
 
 
